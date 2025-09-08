@@ -14,16 +14,16 @@ import React, { useMemo, useRef, useState, useEffect } from "react";
  */
 
 const profile = {
-  name: "서우 배",
+  name: "배 서우",
   role: "Spring Boot 백엔드 개발자",
   tagline:
     "목표를 향해 끈기 있게 달려가는 백엔드 개발자. 공과 사를 명확히 구분하고 한 가지에 차분히 몰입합니다.",
   summary:
     "컴퓨터공학 전공 기반으로 Spring Boot, JPA, JWT 인증, 파일 업로드/페이징, REST API 설계 경험을 보유했습니다. React 프론트엔드 연동과 JSP/Servlet 기반 보드 구축 경험까지 갖춘, 백엔드 중심의 풀스택 지향형 신입 개발자입니다. 팀장으로서 프로젝트를 주도하며 코드 리뷰와 팀원 독려를 통해 완성도를 높였습니다.",
   links: {
-    github: "https://github.com/your-id",
-    blog: "https://tistory.com/your-id",
-    email: "mailto:you@example.com",
+    github: "https://github.com/AppleMoon98",
+    blog: "https://mangshyu.tistory.com/",
+    email: "mailto:gupal_kang@naver.com",
     resume: "#" // PDF 링크 또는 저장소 링크
   }
 };
@@ -38,12 +38,12 @@ const skills = {
 
 const projects = [
   {
-    title: "Mallppang 전자상거래",
-    period: "2025.07 – 2025.08",
+    title: "Mallppang Project",
+    period: "2025.08 - 2025.10",
     team: "Team / 팀장(백엔드 리드)",
     stack: ["Spring Boot", "JPA", "JWT", "MySQL", "React", "Tailwind"],
     desc:
-      "상품 CRUD, 이미지 업로드(썸네일), 페이징, JWT 인증/인가, React 연동을 구현한 전자상거래 서비스.",
+      "상품 CRUD, 이미지 업로드(썸네일), 페이징, JWT 인증/인가, React 연동을 구현한 직거래 서비스.",
     highlights: [
       "DTO + Service + Repository 계층 설계로 유지보수성 강화",
       "JPA EntityGraph/페치 전략으로 N+1 최소화",
@@ -55,7 +55,7 @@ const projects = [
     }
   },
   {
-    title: "BoardWEB 게시판",
+    title: "BoardWEB Board",
     period: "2025.06",
     team: "Solo",
     stack: ["JSP/Servlet", "JDBC", "JSTL"],
@@ -73,7 +73,7 @@ const projects = [
   },
   {
     title: "Frontend SPA (Products)",
-    period: "2025.08",
+    period: "2025.07",
     team: "Solo",
     stack: ["React", "React Router", "Lazy/Suspense"],
     desc:
