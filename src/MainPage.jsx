@@ -1,124 +1,75 @@
-import React, { useMemo, useRef, useState, useEffect } from "react";
+import { useMemo } from "react";
 
-/**
- * One‑Page Developer Portfolio
- * — Stack: React + Tailwind CSS (no external UI deps)
- * — Sections: Hero, About, Skills, Projects, Leadership, Contact
- * — Features: Sticky top nav, scroll spy, smooth scroll, dark mode, responsive cards
- *
- * How to use:
- * 1) Drop this component into your React app (e.g., src/Portfolio.jsx) and export default.
- * 2) Ensure Tailwind is set up. (In CRA/Vite, include @tailwind base; @tailwind components; @tailwind utilities;)
- * 3) Render <Portfolio /> anywhere (e.g., in App.jsx).
- * 4) Edit the `profile`, `skills`, and `projects` data below.
- */
-
+// ====== DATA ======
 const profile = {
   name: "배 서우",
-  role: "Spring Boot 백엔드 개발자",
-  tagline:
-    "목표를 향해 끈기 있게 달려가는 백엔드 개발자. 공과 사를 명확히 구분하고 한 가지에 차분히 몰입합니다.",
+  role: "백엔드 개발자",
   summary:
-    "컴퓨터공학 전공 기반으로 Spring Boot, JPA, JWT 인증, 파일 업로드/페이징, REST API 설계 경험을 보유했습니다. React 프론트엔드 연동과 JSP/Servlet 기반 보드 구축 경험까지 갖춘, 백엔드 중심의 풀스택 지향형 신입 개발자입니다. 팀장으로서 프로젝트를 주도하며 코드 리뷰와 팀원 독려를 통해 완성도를 높였습니다.",
+    "컴퓨터공학 전공 기반의 백엔드 중심 풀스택 지향. Spring Boot·JPA·JWT·REST API·파일 업로드/페이징 구현 경험과 팀장 리더십으로 생산성을 개선했습니다.",
   links: {
     github: "https://github.com/AppleMoon98",
-    blog: "https://mangshyu.tistory.com/",
-    email: "mailto:gupal_kang@naver.com",
-    resume: "#" // PDF 링크 또는 저장소 링크
+    resume: "/resume.pdf",
+    email: "mailto:gupal_kang@naver.com"
   }
 };
 
-const skills = {
-  languages: ["Java", "JavaScript", "SQL"],
-  backend: ["Spring Boot", "JPA/Hibernate", "Spring Security", "JWT", "QueryDSL"],
-  frontend: ["React", "React Router", "Tailwind CSS"],
-  infra: ["MySQL", "AWS EC2/S3", "GitHub Actions", "Docker"],
-  etc: ["REST API", "테스트 코드(JUnit)", "ERD 설계", "협업(Jira/GitHub/Slack)"]
-};
+const achievements = [
+  { value: "30%", label: "Dev Time ↓", desc: "계층화 설계·코드 리뷰로 일정 30% 단축", color: "from-green-500 to-emerald-500" },
+  { value: "80%", label: "N+1 ↓", desc: "EntityGraph·Fetch 전략으로 N+1 80% 감소", color: "from-sky-500 to-blue-500" },
+  { value: "99.9%", label: "Stable Upload", desc: "CustomFileUtil로 업로드 안정성 확보", color: "from-amber-500 to-orange-500" }
+];
+
+const skillLevels = [
+  { name: "Java", level: 90, color: "bg-emerald-500" },
+  { name: "Spring Boot", level: 90, color: "bg-emerald-500" },
+  { name: "JPA/Hibernate", level: 80, color: "bg-sky-500" },
+  { name: "JWT/Security", level: 80, color: "bg-sky-500" },
+  { name: "React", level: 60, color: "bg-indigo-500" },
+  { name: "AWS EC2/S3", level: 50, color: "bg-amber-500" }
+];
+
+const skills = [
+  "Java", "Spring Boot", "JPA", "JWT", "React", "MySQL", "AWS", "REST API", "페이징", "파일 업로드"
+];
+
+const strengths = [
+  { icon: "🎓", text: "컴퓨터공학 전공" },
+  { icon: "🧭", text: "팀장·코드 리뷰" },
+  { icon: "🎯", text: "공사 구분·집중 몰입" },
+  { icon: "🛠", text: "문제 해결·재발 방지" }
+];
 
 const projects = [
   {
-    title: "Mallppang Project",
-    period: "2025.08 - 2025.10",
-    team: "Team / 팀장(백엔드 리드)",
-    stack: ["Spring Boot", "JPA", "JWT", "MySQL", "React", "Tailwind"],
-    desc:
-      "상품 CRUD, 이미지 업로드(썸네일), 페이징, JWT 인증/인가, React 연동을 구현한 직거래 서비스.",
-    highlights: [
-      "DTO + Service + Repository 계층 설계로 유지보수성 강화",
-      "JPA EntityGraph/페치 전략으로 N+1 최소화",
-      "멀티파트 업로드 및 썸네일 처리 유틸 구현(CustomFileUtil)"
-    ],
-    links: {
-      repo: "https://github.com/your-id/mallppang",
-      demo: "#"
-    }
+    title: "Mallpang Project",
+    period: "2025.07-08",
+    role: "팀장/백엔드 리드",
+    stack: ["Spring Boot", "JPA", "JWT", "React", "MySQL"],
+    desc: "상품 CRUD, JWT 인증/인가, 이미지 업로드(썸네일), 페이징. React 연동.",
+    outcome: "일정 30% 단축 · 쿼리 최적화로 성능 20%+",
+    links: { repo: "https://github.com/your-id/mallppang", demo: "#" }
   },
   {
-    title: "BoardWEB Board",
+    title: "BoardWEB 게시판",
     period: "2025.06",
-    team: "Solo",
+    role: "개인",
     stack: ["JSP/Servlet", "JDBC", "JSTL"],
-    desc:
-      "전통적인 Java EE 스택으로 CRUD 게시판을 구현하며 MVC 패턴과 JDBC 자원 관리에 대한 이해를 확립.",
-    highlights: [
-      "DAO/VO 분리, 커넥션 유틸(JDBCUtil)로 중복 제거",
-      "페이징/검색 로직 자체 구현",
-      "Spring 전환 대비 구조 학습"
-    ],
-    links: {
-      repo: "https://github.com/your-id/boardweb",
-      demo: "#"
-    }
+    desc: "전통 Java EE 기반 CRUD · MVC 분리 · 커넥션 유틸.",
+    outcome: "Spring 전환 대비 구조 이해",
+    links: { repo: "https://github.com/AppleMoon98/BoardWEB", demo: "#" }
   },
   {
     title: "Frontend SPA (Products)",
-    period: "2025.07",
-    team: "Solo",
-    stack: ["React", "React Router", "Lazy/Suspense"],
-    desc:
-      "React Router 기반 라우팅, lazy-loading, 레이아웃/메뉴 컴포넌트 구조화. 백엔드 API 연동 전제의 SPA 골격.",
-    highlights: [
-      "라우트 코드 스플리팅 및 Fallback UI",
-      "기본 레이아웃/네비게이션 컴포넌트화",
-      "API 연동을 고려한 상태/쿼리 파라미터 처리"
-    ],
-    links: {
-      repo: "https://github.com/your-id/frontend-spa",
-      demo: "#"
-    }
+    period: "2025.08",
+    role: "개인",
+    stack: ["React", "Router", "Lazy/Suspense"],
+    desc: "라우팅/코드 스플리팅·레이아웃 구성 · API 연동 전제.",
+    outcome: "프론트 구조화 및 연동 기반 확보",
+    links: { repo: "https://github.com/your-id/frontend-spa", demo: "#" }
   }
 ];
 
-const navItems = [
-  { id: "hero", label: "Home" },
-  { id: "about", label: "About" },
-  { id: "skills", label: "Skills" },
-  { id: "projects", label: "Projects" },
-  { id: "leadership", label: "Leadership" },
-  { id: "contact", label: "Contact" }
-];
-
-function useScrollSpy(ids) {
-  const [active, setActive] = useState(ids[0]);
-  useEffect(() => {
-    const handler = () => {
-      let current = ids[0];
-      ids.forEach((id) => {
-        const el = document.getElementById(id);
-        if (!el) return;
-        const rect = el.getBoundingClientRect();
-        if (rect.top <= 120 && rect.bottom >= 120) current = id;
-      });
-      setActive(current);
-    };
-    window.addEventListener("scroll", handler, { passive: true });
-    handler();
-    return () => window.removeEventListener("scroll", handler);
-  }, [ids]);
-  return active;
-}
-
+// ====== UI HELPERS ======
 function Badge({ children }) {
   return (
     <span className="inline-flex items-center rounded-full border px-2.5 py-1 text-xs font-medium">
@@ -127,233 +78,171 @@ function Badge({ children }) {
   );
 }
 
-function SectionTitle({ title, subtitle }) {
+function LevelBar({ name, level, color }) {
   return (
-    <div className="mb-6">
-      <h2 className="text-2xl md:text-3xl font-bold">{title}</h2>
-      {subtitle && (
-        <p className="mt-2 text-sm md:text-base opacity-80 leading-relaxed">{subtitle}</p>
-      )}
+    <div>
+      <div className="flex justify-between text-sm mb-1"><span>{name}</span><span>{level}%</span></div>
+      <div className="h-2 rounded-full bg-gray-200/70 dark:bg-gray-800">
+        <div className={`h-2 rounded-full ${color}`} style={{ width: `${level}%` }} />
+      </div>
+    </div>
+  );
+}
+
+function Radial({ label, value, track="#e5e7eb", fill="#10b981" }) {
+  const deg = Math.round((value / 100) * 360);
+  const style = {
+    background: `conic-gradient(${fill} ${deg}deg, ${track} ${deg}deg)`
+  };
+  return (
+    <div className="flex flex-col items-center">
+      <div className="w-24 h-24 rounded-full" style={style}>
+        <div className="w-24 h-24 rounded-full p-2">
+          <div className="w-full h-full rounded-full bg-white dark:bg-gray-950 flex items-center justify-center text-sm font-semibold">
+            {value}%
+          </div>
+        </div>
+      </div>
+      <div className="mt-2 text-xs opacity-80">{label}</div>
+    </div>
+  );
+}
+
+function Achievement({ a }) {
+  return (
+    <div className={`rounded-2xl border p-5 shadow-sm bg-gradient-to-br ${a.color} text-white` }>
+      <div className="text-3xl font-extrabold">{a.value}</div>
+      <div className="text-xs uppercase tracking-wide opacity-95">{a.label}</div>
+      <div className="mt-2 text-sm opacity-95">{a.desc}</div>
     </div>
   );
 }
 
 function ProjectCard({ p }) {
   return (
-    <div className="rounded-2xl border p-5 shadow-sm hover:shadow-md transition">
-      <div className="flex flex-wrap items-center gap-2 mb-2">
-        <h3 className="text-lg font-semibold mr-2">{p.title}</h3>
+    <div className="rounded-2xl border p-5 bg-white/70 dark:bg-gray-900/60 shadow-sm hover:shadow-md transition">
+      <div className="flex items-center gap-2 mb-1">
+        <h3 className="text-lg font-semibold">{p.title}</h3>
         <Badge>{p.period}</Badge>
-        <Badge>{p.team}</Badge>
+        <Badge>{p.role}</Badge>
       </div>
-      <p className="mb-3 opacity-90 leading-relaxed">{p.desc}</p>
-      <div className="flex flex-wrap gap-2 mb-3">
-        {p.stack.map((s) => (
-          <span key={s} className="rounded-xl bg-black/5 dark:bg-white/10 text-xs px-2 py-1">
-            {s}
-          </span>
+      <p className="opacity-90 text-sm mb-2">{p.desc}</p>
+      <div className="flex flex-wrap gap-1.5 mb-3">
+        {p.stack.map(s => (
+          <span key={s} className="rounded-xl bg-black/5 dark:bg-white/10 text-xs px-2 py-1">{s}</span>
         ))}
       </div>
-      <ul className="list-disc ml-5 space-y-1 mb-4 text-sm">
-        {p.highlights.map((h, i) => (
-          <li key={i}>{h}</li>
-        ))}
-      </ul>
-      <div className="flex gap-3">
-        {p.links.repo && (
-          <a
-            href={p.links.repo}
-            className="rounded-xl border px-3 py-2 text-sm hover:bg-black/5 dark:hover:bg-white/10"
-            target="_blank" rel="noreferrer"
-          >
-            GitHub
-          </a>
-        )}
-        {p.links.demo && (
-          <a
-            href={p.links.demo}
-            className="rounded-xl border px-3 py-2 text-sm hover:bg-black/5 dark:hover:bg-white/10"
-            target="_blank" rel="noreferrer"
-          >
-            Demo
-          </a>
-        )}
+      <div className="text-sm font-medium text-emerald-600 dark:text-emerald-400 mb-3">{p.outcome}</div>
+      <div className="flex gap-3 text-sm">
+        {p.links.repo && <a className="rounded-xl border px-3 py-1.5 hover:bg-black/5 dark:hover:bg-white/10" href={p.links.repo} target="_blank" rel="noreferrer">GitHub</a>}
+        {p.links.demo && <a className="rounded-xl border px-3 py-1.5 hover:bg-black/5 dark:hover:bg-white/10" href={p.links.demo} target="_blank" rel="noreferrer">Demo</a>}
       </div>
     </div>
   );
 }
 
+// ====== PAGE ======
 export default function Portfolio() {
-  const [dark, setDark] = useState(true);
-  const ids = useMemo(() => navItems.map((n) => n.id), []);
-  const active = useScrollSpy(ids);
-
-  const handleScroll = (id) => {
-    const el = document.getElementById(id);
-    if (!el) return;
-    const top = el.getBoundingClientRect().top + window.pageYOffset - 80;
-    window.scrollTo({ top, behavior: "smooth" });
-  };
+  const coreRadials = useMemo(() => ([
+    { label: skillLevels[1].name, value: skillLevels[1].level, fill: "#10b981" },
+    { label: skillLevels[2].name, value: skillLevels[2].level, fill: "#0ea5e9" },
+    { label: skillLevels[4].name, value: skillLevels[4].level, fill: "#6366f1" }
+  ]), []);
 
   return (
-    <div className={dark ? "dark" : ""}>
-      <div className="min-h-screen bg-white text-gray-900 dark:bg-gray-950 dark:text-gray-100">
-        {/* Top Nav */}
-        <header className="sticky top-0 z-50 backdrop-blur supports-[backdrop-filter]:bg-white/70 supports-[backdrop-filter]:dark:bg-gray-950/60 border-b">
-          <nav className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3">
-            <button
-              onClick={() => handleScroll("hero")}
-              className="text-base md:text-lg font-bold tracking-tight"
-            >
-              {profile.name}
-            </button>
-            <div className="hidden md:flex items-center gap-2">
-              {navItems.map((n) => (
-                <button
-                  key={n.id}
-                  onClick={() => handleScroll(n.id)}
-                  className={`rounded-xl px-3 py-2 text-sm transition ${active === n.id
-                      ? "bg-gray-900 text-white dark:bg-white dark:text-gray-900"
-                      : "hover:bg-black/5 dark:hover:bg-white/10"
-                    }`}
-                >
-                  {n.label}
-                </button>
+    <div className="min-h-screen bg-gradient-to-b from-white to-gray-50 dark:from-gray-950 dark:to-gray-900 text-gray-900 dark:text-gray-100">
+      {/* HERO */}
+      <section className="relative overflow-hidden">
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-emerald-100/60 via-white dark:from-emerald-900/20 dark:via-gray-900 to-transparent" />
+        <div className="relative mx-auto max-w-6xl px-6 pt-16 pb-10 grid md:grid-cols-2 gap-10 items-center">
+          {/* Left: Text */}
+          <div>
+            <div className="inline-flex items-center gap-2 rounded-full border px-3 py-1 text-xs mb-4 bg-white/60 dark:bg-gray-900/40 backdrop-blur">
+              <span>Backend‑first</span>
+              <span className="opacity-70">Spring Boot · React</span>
+            </div>
+            <h1 className="text-3xl md:text-5xl font-extrabold leading-tight tracking-tight">
+              {profile.name} <span className="text-emerald-600">|</span> {profile.role}
+            </h1>
+            <p className="mt-4 text-base md:text-lg opacity-90 leading-relaxed">
+              {profile.summary}
+            </p>
+            <div className="mt-6 flex flex-wrap gap-3">
+              <a href={profile.links.github} target="_blank" rel="noreferrer" className="rounded-2xl border px-4 py-2 text-sm hover:bg-black/5 dark:hover:bg-white/10">GitHub</a>
+              <a href={profile.links.resume} className="rounded-2xl border px-4 py-2 text-sm hover:bg-black/5 dark:hover:bg-white/10">Resume</a>
+              <a href={profile.links.email} className="rounded-2xl bg-emerald-600 text-white px-4 py-2 text-sm hover:opacity-90">Contact</a>
+            </div>
+            <div className="mt-6 flex flex-wrap gap-2">
+              {skills.map(s => (
+                <span key={s} className="rounded-full bg-black/5 dark:bg-white/10 px-3 py-1 text-xs">{s}</span>
               ))}
-              <button
-                onClick={() => setDark((d) => !d)}
-                className="ml-2 rounded-xl border px-3 py-2 text-sm hover:bg-black/5 dark:hover:bg-white/10"
-                aria-label="Toggle dark mode"
-              >
-                {dark ? "Light" : "Dark"}
-              </button>
-            </div>
-          </nav>
-        </header>
-
-        {/* Hero */}
-        <section id="hero" className="mx-auto max-w-6xl px-4 pb-16 pt-14 md:pt-20">
-          <div className="grid md:grid-cols-2 gap-8 items-center">
-            <div>
-              <div className="inline-flex items-center gap-2 rounded-full border px-3 py-1 text-xs mb-4">
-                <span>백엔드 중심 풀스택 지향</span>
-                <span className="opacity-70">Spring Boot · React</span>
-              </div>
-              <h1 className="text-3xl md:text-5xl font-extrabold leading-tight tracking-tight">
-                {profile.role}
-              </h1>
-              <p className="mt-4 text-base md:text-lg opacity-90 leading-relaxed">
-                {profile.tagline}
-              </p>
-              <div className="mt-6 flex flex-wrap gap-3">
-                <a href={profile.links.github} target="_blank" rel="noreferrer" className="rounded-2xl border px-4 py-2 text-sm hover:bg-black/5 dark:hover:bg-white/10">GitHub</a>
-                <a href={profile.links.blog} target="_blank" rel="noreferrer" className="rounded-2xl border px-4 py-2 text-sm hover:bg-black/5 dark:hover:bg-white/10">Blog</a>
-                <a href={profile.links.resume} target="_blank" rel="noreferrer" className="rounded-2xl border px-4 py-2 text-sm hover:bg-black/5 dark:hover:bg-white/10">Resume</a>
-                <a href={profile.links.email} className="rounded-2xl border px-4 py-2 text-sm hover:bg-black/5 dark:hover:bg-white/10">Contact</a>
-              </div>
-            </div>
-            <div className="md:justify-self-end">
-              <div className="aspect-video w-full md:w-[460px] rounded-3xl border shadow-sm flex items-center justify-center">
-                <span className="text-sm opacity-70">프로필/프로젝트 썸네일 이미지를 넣어보세요</span>
-              </div>
             </div>
           </div>
-        </section>
-
-        {/* About */}
-        <section id="about" className="mx-auto max-w-6xl px-4 py-14">
-          <SectionTitle title="About Me" subtitle="몰입·집중 · 공사 구분 · 문제 해결 중심" />
-          <p className="leading-relaxed opacity-90">
-            {profile.summary}
-          </p>
-        </section>
-
-        {/* Skills */}
-        <section id="skills" className="mx-auto max-w-6xl px-4 py-14">
-          <SectionTitle title="Skills" subtitle="핵심 기술 스택 및 협업 역량" />
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-            <SkillGroup title="Languages" items={skills.languages} />
-            <SkillGroup title="Backend" items={skills.backend} />
-            <SkillGroup title="Frontend" items={skills.frontend} />
-            <SkillGroup title="Infra/DB/DevOps" items={skills.infra} />
-            <SkillGroup title="Etc." items={skills.etc} />
+          {/* Right: Visual */}
+          <div className="rounded-3xl border p-6 bg-white/60 dark:bg-gray-900/60 shadow-sm">
+            <h3 className="text-base font-semibold mb-4">Core Skills</h3>
+            <div className="grid grid-cols-3 gap-6 mb-6">
+              {coreRadials.map(r => (
+                <Radial key={r.label} label={r.label} value={r.value} fill={r.fill} />
+              ))}
+            </div>
+            <div className="space-y-3">
+              {skillLevels.map(s => (
+                <LevelBar key={s.name} name={s.name} level={s.level} color={s.color} />
+              ))}
+            </div>
           </div>
-        </section>
+        </div>
+      </section>
 
-        {/* Projects */}
-        <section id="projects" className="mx-auto max-w-6xl px-4 py-14">
-          <SectionTitle title="Projects" subtitle="대표 프로젝트 2–3개를 깊이 있게" />
-          <div className="grid md:grid-cols-2 gap-6">
-            {projects.map((p) => (
-              <ProjectCard key={p.title} p={p} />
+      {/* ACHIEVEMENTS */}
+      <section className="mx-auto max-w-6xl px-6 py-10">
+        <div className="grid md:grid-cols-3 gap-5">
+          {achievements.map(a => <Achievement key={a.label} a={a} />)}
+        </div>
+      </section>
+
+      {/* PROJECTS */}
+      <section className="mx-auto max-w-6xl px-6 py-10">
+        <div className="mb-6">
+          <h2 className="text-2xl md:text-3xl font-bold">Projects</h2>
+          <p className="mt-2 text-sm md:text-base opacity-80">대표 프로젝트 2–3개를 깊이 있게. 기술 스택과 성과를 함께 제시합니다.</p>
+        </div>
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {projects.map(p => <ProjectCard key={p.title} p={p} />)}
+        </div>
+      </section>
+
+      {/* STRENGTHS */}
+      <section className="mx-auto max-w-6xl px-6 py-10">
+        <div className="rounded-3xl border p-6 bg-white/70 dark:bg-gray-900/60">
+          <h2 className="text-2xl font-bold mb-4">Strengths</h2>
+          <div className="flex flex-wrap gap-3">
+            {strengths.map(s => (
+              <span key={s.text} className="inline-flex items-center gap-2 rounded-full border px-3 py-1 text-sm">
+                <span>{s.icon}</span>
+                <span>{s.text}</span>
+              </span>
             ))}
           </div>
-        </section>
+        </div>
+      </section>
 
-        {/* Leadership */}
-        <section id="leadership" className="mx-auto max-w-6xl px-4 py-14">
-          <SectionTitle title="Leadership" subtitle="팀장 경험 · 코드 리뷰 · 팀원 독려" />
-          <ul className="list-disc ml-5 space-y-2 opacity-90">
-            <li>팀장으로 프로젝트 일정/범위/품질을 관리하고, 백엔드 핵심 모듈을 직접 설계/구현.</li>
-            <li>주기적인 코드 리뷰로 코딩 컨벤션 정립 및 기술 부채 최소화.</li>
-            <li>Jira/Slack/GitHub를 활용하여 태스크 추적, PR 리뷰, 이슈 기반 협업 체계 구축.</li>
-          </ul>
-        </section>
-
-        {/* Contact */}
-        <section id="contact" className="mx-auto max-w-6xl px-4 py-14">
-          <SectionTitle title="Contact" subtitle="협업과 기회를 환영합니다" />
-          <div className="rounded-2xl border p-6">
-            <div className="grid md:grid-cols-2 gap-6">
-              <div className="space-y-3">
-                <Item label="Email" value={profile.links.email.replace("mailto:", "")} href={profile.links.email} />
-                <Item label="GitHub" value={profile.links.github} href={profile.links.github} />
-                <Item label="Blog" value={profile.links.blog} href={profile.links.blog} />
-                <Item label="Resume" value={profile.links.resume} href={profile.links.resume} />
-              </div>
-              <div className="text-sm opacity-80 leading-relaxed">
-                빠르게 적응하고 끝까지 책임지는 태도로 팀과 서비스 성장에 기여하겠습니다.
-                프로젝트·협업 관련 문의는 언제든 환영합니다.
-              </div>
-            </div>
+      {/* CONTACT */}
+      <footer className="mx-auto max-w-6xl px-6 py-12">
+        <div className="rounded-3xl border p-6 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+          <div>
+            <div className="text-lg font-semibold">협업과 기회를 환영합니다</div>
+            <div className="opacity-80 text-sm">빠르게 적응하고 끝까지 책임지는 태도로 서비스 안정성과 확장성에 기여하겠습니다.</div>
           </div>
-        </section>
-
-        {/* Footer */}
-        <footer className="mx-auto max-w-6xl px-4 py-10 opacity-70 text-sm">
-          © {new Date().getFullYear()} {profile.name}. All rights reserved.
-        </footer>
-      </div>
-    </div>
-  );
-}
-
-function SkillGroup({ title, items }) {
-  return (
-    <div className="rounded-2xl border p-5">
-      <h4 className="mb-3 font-semibold">{title}</h4>
-      <div className="flex flex-wrap gap-2">
-        {items.map((it) => (
-          <span key={it} className="rounded-xl bg-black/5 dark:bg-white/10 px-2 py-1 text-xs">
-            {it}
-          </span>
-        ))}
-      </div>
-    </div>
-  );
-}
-
-function Item({ label, value, href }) {
-  return (
-    <div className="flex items-center gap-3">
-      <span className="shrink-0 w-24 text-xs uppercase tracking-wide opacity-70">{label}</span>
-      {href ? (
-        <a href={href} target="_blank" rel="noreferrer" className="truncate hover:underline">
-          {value}
-        </a>
-      ) : (
-        <span className="truncate">{value}</span>
-      )}
+          <div className="flex gap-3">
+            <a href={profile.links.github} target="_blank" rel="noreferrer" className="rounded-xl border px-4 py-2 text-sm hover:bg-black/5 dark:hover:bg-white/10">GitHub</a>
+            <a href={profile.links.resume} className="rounded-xl border px-4 py-2 text-sm hover:bg-black/5 dark:hover:bg-white/10">Resume</a>
+            <a href={profile.links.email} className="rounded-xl bg-emerald-600 text-white px-4 py-2 text-sm hover:opacity-90">Email</a>
+          </div>
+        </div>
+        <div className="mt-6 opacity-60 text-sm">© {new Date().getFullYear()} {profile.name}. All rights reserved.</div>
+      </footer>
     </div>
   );
 }
