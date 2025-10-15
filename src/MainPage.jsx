@@ -5,7 +5,7 @@ const profile = {
   name: "배 서우",
   role: "백엔드 개발자",
   summary:
-    "컴퓨터공학 전공 기반의 백엔드 중심 풀스택 지향. Spring Boot·JPA·JWT·REST API·파일 업로드/페이징 구현 경험과 팀장 리더십으로 생산성을 개선했습니다.",
+    "컴퓨터공학 전공 기반의 백엔드 중심 풀스택 지향.<br/>Spring Boot·JPA·JWT·REST API·파일 업로드/페이징 구현 경험과<br/>팀장 리더십으로 생산성을 개선했습니다.",
   links: {
     github: "https://github.com/AppleMoon98",
     resume: "/resume.pdf",
@@ -20,10 +20,10 @@ const achievements = [
 ];
 
 const skillLevels = [
-  { name: "Java", level: 90, color: "bg-emerald-500" },
-  { name: "Spring Boot", level: 90, color: "bg-emerald-500" },
-  { name: "JPA/Hibernate", level: 80, color: "bg-sky-500" },
-  { name: "JWT/Security", level: 80, color: "bg-sky-500" },
+  { name: "Java", level: 95, color: "bg-emerald-500" },
+  { name: "Spring Boot", level: 95, color: "bg-emerald-500" },
+  { name: "JPA/Hibernate", level: 90, color: "bg-sky-500" },
+  { name: "JWT/Security", level: 90, color: "bg-sky-500" },
   { name: "React", level: 60, color: "bg-indigo-500" },
   { name: "AWS EC2/S3", level: 50, color: "bg-amber-500" }
 ];
@@ -164,9 +164,7 @@ export default function Portfolio() {
             <h1 className="text-3xl md:text-5xl font-extrabold leading-tight tracking-tight">
               {profile.name} <span className="text-emerald-600">|</span> {profile.role}
             </h1>
-            <p className="mt-4 text-base md:text-lg opacity-90 leading-relaxed">
-              {profile.summary}
-            </p>
+            <p className="mt-4 text-base md:text-lg opacity-90 leading-relaxed" dangerouslySetInnerHTML={{ __html: profile.summary }} />
             <div className="mt-6 flex flex-wrap gap-3">
               <a href={profile.links.github} target="_blank" rel="noreferrer" className="rounded-2xl border px-4 py-2 text-sm hover:bg-black/5 dark:hover:bg-white/10">GitHub</a>
               <a href={profile.links.resume} className="rounded-2xl border px-4 py-2 text-sm hover:bg-black/5 dark:hover:bg-white/10">Resume</a>
