@@ -2,21 +2,20 @@ import { useMemo } from "react";
 
 // ====== DATA ======
 const profile = {
-  name: "배 서우",
+  name: "배서우",
   role: "백엔드 개발자",
   summary:
     "컴퓨터공학 전공 기반의 백엔드 중심 풀스택 지향.<br/>Spring Boot·JPA·JWT·REST API·파일 업로드/페이징 구현 경험과<br/>팀장 리더십으로 생산성을 개선했습니다.",
   links: {
     github: "https://github.com/AppleMoon98",
-    resume: "/resume.pdf",
-    email: "mailto:gupal_kang@naver.com"
+    blog: "https://mangshyu.tistory.com",
   }
 };
 
 const achievements = [
-  { value: "30%", label: "Dev Time ↓", desc: "계층화 설계·코드 리뷰로 일정 30% 단축", color: "from-green-500 to-emerald-500" },
-  { value: "80%", label: "N+1 ↓", desc: "EntityGraph·Fetch 전략으로 N+1 80% 감소", color: "from-sky-500 to-blue-500" },
-  { value: "99.9%", label: "Stable Upload", desc: "CustomFileUtil로 업로드 안정성 확보", color: "from-amber-500 to-orange-500" }
+  { value: "개발기간 50% 감소", label: "Dev Time ↓", desc: "계층화 설계로 반복되는 코딩을 통일화하고, 실시간 코드 리뷰로 개발 기간 단축", color: "from-green-500 to-emerald-500" },
+  { value: "DB 구조 설계", label: "DB Design", desc: "작동 순서를 생각하고, 해당 순서에 맞게 작동하도록 작동시키는데 성공", color: "from-sky-500 to-blue-500" },
+  { value: "FRONT 동작 확인", label: "Check operation", desc: "AWS EC2 서버에서 프론트 웹 정상적인 작동을 확인", color: "from-amber-500 to-orange-500" }
 ];
 
 const skillLevels = [
@@ -24,48 +23,49 @@ const skillLevels = [
   { name: "Spring Boot", level: 95, color: "bg-emerald-500" },
   { name: "JPA/Hibernate", level: 90, color: "bg-sky-500" },
   { name: "JWT/Security", level: 90, color: "bg-sky-500" },
-  { name: "React", level: 60, color: "bg-indigo-500" },
-  { name: "AWS EC2/S3", level: 50, color: "bg-amber-500" }
+  { name: "React", level: 70, color: "bg-indigo-500" },
+  { name: "AWS EC2", level: 50, color: "bg-amber-500" },
 ];
 
 const skills = [
-  "Java", "Spring Boot", "JPA", "JWT", "React", "MySQL", "AWS", "REST API", "페이징", "파일 업로드"
+  "Java", "Spring Boot", "JPA", "JWT", "React", "MySQL", "AWS", "REST API",
 ];
 
 const strengths = [
   { icon: "🎓", text: "컴퓨터공학 전공" },
-  { icon: "🧭", text: "팀장·코드 리뷰" },
-  { icon: "🎯", text: "공사 구분·집중 몰입" },
-  { icon: "🛠", text: "문제 해결·재발 방지" }
+  { icon: "📝", text: "팀장 경험·코드 리뷰" },
+  { icon: "🖥️", text: "공사 구분·집중 몰입" },
+  { icon: "🛠", text: "문제 해결·재발 방지" },
+  { icon: "🔸", text: "개발도중 확장성 고려" },
 ];
 
 const projects = [
   {
-    title: "Mallpang Project",
+    title: "몰빵 프로젝트",
     period: "2025.07-08",
-    role: "팀장/백엔드 리드",
+    role: "4인/팀장/풀스택",
     stack: ["Spring Boot", "JPA", "JWT", "React", "MySQL"],
     desc: "상품 CRUD, JWT 인증/인가, 이미지 업로드(썸네일), 페이징. React 연동.",
-    outcome: "일정 30% 단축 · 쿼리 최적화로 성능 20%+",
-    links: { repo: "https://github.com/your-id/mallppang", demo: "#" }
+    outcome: "일정 50% 단축 · 쿼리 최적화로 성능 확보",
+    links: { repo: "https://github.com/AppleMoon98/mallbb_project", demo: "#" }
   },
   {
     title: "BoardWEB 게시판",
     period: "2025.06",
     role: "개인",
-    stack: ["JSP/Servlet", "JDBC", "JSTL"],
+    stack: ["JSP/Servlet", "JDBC"],
     desc: "전통 Java EE 기반 CRUD · MVC 분리 · 커넥션 유틸.",
     outcome: "Spring 전환 대비 구조 이해",
     links: { repo: "https://github.com/AppleMoon98/BoardWEB", demo: "#" }
   },
   {
-    title: "Frontend SPA (Products)",
-    period: "2025.08",
+    title: "미정 프로젝트",
+    period: "미정",
     role: "개인",
-    stack: ["React", "Router", "Lazy/Suspense"],
-    desc: "라우팅/코드 스플리팅·레이아웃 구성 · API 연동 전제.",
-    outcome: "프론트 구조화 및 연동 기반 확보",
-    links: { repo: "https://github.com/your-id/frontend-spa", demo: "#" }
+    stack: ["React"],
+    desc: "대기 기간동안 리액트에 대한 궁금증 탐구를 위한 새로운 프로젝트 작성 예정",
+    outcome: "-",
+    links: { repo: "#", demo: "#" }
   }
 ];
 
@@ -89,7 +89,8 @@ function LevelBar({ name, level, color }) {
   );
 }
 
-function Radial({ label, value, track="#e5e7eb", fill="#10b981" }) {
+// 리다이얼
+function Radial({ label, value, track = "#e5e7eb", fill = "#10b981" }) {
   const deg = Math.round((value / 100) * 360);
   const style = {
     background: `conic-gradient(${fill} ${deg}deg, ${track} ${deg}deg)`
@@ -110,7 +111,7 @@ function Radial({ label, value, track="#e5e7eb", fill="#10b981" }) {
 
 function Achievement({ a }) {
   return (
-    <div className={`rounded-2xl border p-5 shadow-sm bg-gradient-to-br ${a.color} text-white` }>
+    <div className={`rounded-2xl border p-5 shadow-sm bg-gradient-to-br ${a.color} text-white`}>
       <div className="text-3xl font-extrabold">{a.value}</div>
       <div className="text-xs uppercase tracking-wide opacity-95">{a.label}</div>
       <div className="mt-2 text-sm opacity-95">{a.desc}</div>
@@ -127,12 +128,12 @@ function ProjectCard({ p }) {
         <Badge>{p.role}</Badge>
       </div>
       <p className="opacity-90 text-sm mb-2">{p.desc}</p>
+      <div className="text-sm font-medium text-emerald-600 dark:text-emerald-400 mb-3">{p.outcome}</div>
       <div className="flex flex-wrap gap-1.5 mb-3">
         {p.stack.map(s => (
           <span key={s} className="rounded-xl bg-black/5 dark:bg-white/10 text-xs px-2 py-1">{s}</span>
         ))}
       </div>
-      <div className="text-sm font-medium text-emerald-600 dark:text-emerald-400 mb-3">{p.outcome}</div>
       <div className="flex gap-3 text-sm">
         {p.links.repo && <a className="rounded-xl border px-3 py-1.5 hover:bg-black/5 dark:hover:bg-white/10" href={p.links.repo} target="_blank" rel="noreferrer">GitHub</a>}
         {p.links.demo && <a className="rounded-xl border px-3 py-1.5 hover:bg-black/5 dark:hover:bg-white/10" href={p.links.demo} target="_blank" rel="noreferrer">Demo</a>}
@@ -166,9 +167,8 @@ export default function Portfolio() {
             </h1>
             <p className="mt-4 text-base md:text-lg opacity-90 leading-relaxed" dangerouslySetInnerHTML={{ __html: profile.summary }} />
             <div className="mt-6 flex flex-wrap gap-3">
-              <a href={profile.links.github} target="_blank" rel="noreferrer" className="rounded-2xl border px-4 py-2 text-sm hover:bg-black/5 dark:hover:bg-white/10">GitHub</a>
-              <a href={profile.links.resume} className="rounded-2xl border px-4 py-2 text-sm hover:bg-black/5 dark:hover:bg-white/10">Resume</a>
-              <a href={profile.links.email} className="rounded-2xl bg-emerald-600 text-white px-4 py-2 text-sm hover:opacity-90">Contact</a>
+              <a href={profile.links.github} target="_blank" rel="noreferrer" className="rounded-2xl border px-4 py-2 text-sm hover:bg-black/5 dark:hover:bg-white/10 bg-black text-white">GitHub</a>
+              <a href={profile.links.blog} className="rounded-2xl border px-4 py-2 text-sm hover:bg-black/5 dark:hover:bg-white/10 bg-orange-600 text-white">Blog</a>
             </div>
             <div className="mt-6 flex flex-wrap gap-2">
               {skills.map(s => (
@@ -203,8 +203,7 @@ export default function Portfolio() {
       {/* PROJECTS */}
       <section className="mx-auto max-w-6xl px-6 py-10">
         <div className="mb-6">
-          <h2 className="text-2xl md:text-3xl font-bold">Projects</h2>
-          <p className="mt-2 text-sm md:text-base opacity-80">대표 프로젝트 2–3개를 깊이 있게. 기술 스택과 성과를 함께 제시합니다.</p>
+          <h2 className="text-2xl md:text-3xl font-bold">진행 프로젝트</h2>
         </div>
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
           {projects.map(p => <ProjectCard key={p.title} p={p} />)}
@@ -214,7 +213,7 @@ export default function Portfolio() {
       {/* STRENGTHS */}
       <section className="mx-auto max-w-6xl px-6 py-10">
         <div className="rounded-3xl border p-6 bg-white/70 dark:bg-gray-900/60">
-          <h2 className="text-2xl font-bold mb-4">Strengths</h2>
+          <h2 className="text-2xl font-bold mb-4">강점</h2>
           <div className="flex flex-wrap gap-3">
             {strengths.map(s => (
               <span key={s.text} className="inline-flex items-center gap-2 rounded-full border px-3 py-1 text-sm">
@@ -232,11 +231,17 @@ export default function Portfolio() {
           <div>
             <div className="text-lg font-semibold">협업과 기회를 환영합니다</div>
             <div className="opacity-80 text-sm">빠르게 적응하고 끝까지 책임지는 태도로 서비스 안정성과 확장성에 기여하겠습니다.</div>
+            <div className="opacity-80 text-sm">E: gupal_kang@naver.com / C: 010-8405-5058</div>
           </div>
           <div className="flex gap-3">
-            <a href={profile.links.github} target="_blank" rel="noreferrer" className="rounded-xl border px-4 py-2 text-sm hover:bg-black/5 dark:hover:bg-white/10">GitHub</a>
-            <a href={profile.links.resume} className="rounded-xl border px-4 py-2 text-sm hover:bg-black/5 dark:hover:bg-white/10">Resume</a>
-            <a href={profile.links.email} className="rounded-xl bg-emerald-600 text-white px-4 py-2 text-sm hover:opacity-90">Email</a>
+            <a href={profile.links.github} target="_blank" rel="noreferrer"
+              className="rounded-xl border px-4 py-2 text-sm hover:bg-black/5 dark:hover:bg-white/10 bg-black text-white">
+              GitHub
+            </a>
+            <a href={profile.links.blog} target="_blank"
+              className="rounded-xl border px-4 py-2 text-sm hover:bg-black/5 dark:hover:bg-white/10 bg-orange-600 text-white">
+              Blog
+            </a>
           </div>
         </div>
         <div className="mt-6 opacity-60 text-sm">© {new Date().getFullYear()} {profile.name}. All rights reserved.</div>
